@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090711">
+
+    <title>KSTORE — Administração</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <!-- LOGIN -->
+    <main id="loginSection" class="login-section">
+
+        <div class="login-card">
+
+            <div class="admin-logo">K<span>STORE</span></div>
+
+            <div class="login-icon">✦</div>
+
+            <h1>Painel administrativo</h1>
+
+            <p class="subtitle">
+                Entra na tua conta para gerir a loja.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="O teu email"
+                    required
+                >
+
+                <label for="password">Palavra-passe</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="A tua palavra-passe"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Entrar no painel
+                </button>
+
+                <p id="loginMessage" class="message"></p>
+
+            </form>
+
+            <div class="login-footer">
+                KSTORE © 2026 · Acesso restrito
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- DASHBOARD -->
+    <main id="dashboardSection" class="dashboard hidden">
+
+        <aside class="sidebar">
+
+            <div class="admin-logo">K<span>STORE</span></div>
+
+            <p class="sidebar-label">ADMINISTRAÇÃO</p>
+
+            <button class="sidebar-link active" type="button" data-section="productsSection">
+                <span>▦</span> Produtos
+            </button>
+
+            <button class="sidebar-link" type="button" data-section="settingsSection">
+                <span>⚙</span> Configurações
+            </button>
+
+            <div class="sidebar-bottom">
+                <p>Área protegida</p>
+                <button id="logoutButton" class="logout-button" type="button">
+                    ↪ Terminar sessão
+                </button>
+            </div>
+
+        </aside>
+
+
+        <section class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">KSTORE / ADMIN</p>
+                    <h1>Painel de controlo</h1>
+                </div>
+
+                <div class="admin-status">
+                    <span class="status-dot"></span>
+                    Administrador
+                </div>
+            </header>
+
+
+            <!-- PRODUCTS -->
+            <section id="productsSection" class="admin-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Produtos</h2>
+                        <p>Gere o catálogo da tua loja.</p>
+                    </div>
+
+                    <button id="showProductForm" class="primary-button" type="button">
+                        + Adicionar produto
+                    </button>
+                </div>
+
+
+                <!-- PRODUCT FORM -->
+                <div id="productFormContainer" class="panel form-panel hidden">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="formTitle">Adicionar produto</h3>
+                            <p>Preenche os dados do produto.</p>
+                        </div>
+
+                        <button id="cancelProductForm" class="icon-button" type="button">
+                            ✕
+                        </button>
+                    </div>
+
+                    <form id="productForm">
+
+                        <input type="hidden" id="productId">
+
+                        <div class="form-grid">
+
+                            <div class="field full-width">
+                                <label for="productName">Nome do produto</label>
+                                <input
+                                    type="text"
+                                    id="productName"
+                                    placeholder="Ex.: Comando PS5"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="productCategory">Categoria</label>
+                                <select id="productCategory" required>
+                                    <option value="">Seleciona uma categoria</option>
+                                    <option value="Componentes">Componentes</option>
+                                    <option value="Acessórios">Acessórios</option>
+                                    <option value="Gaming">Gaming</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="productPrice">Preço (MT)</label>
+                                <input
+                                    type="number"
+                                    id="productPrice"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="Ex.: 2500"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field full-width">
+                                <label for="productDescription">Descrição</label>
+                                <textarea
+                                    id="productDescription"
+                                    rows="4"
+                                    placeholder="Descreve o produto..."
+                                ></textarea>
+                            </div>
+
+                            <div class="field full-width">
+                                <label for="productImage">Fotografia do produto</label>
+                                <input
+                                    type="file"
+                                    id="productImage"
+                                    accept="image/png,image/jpeg,image/webp"
+                                >
+                                <small>Formatos aceites: JPG, PNG e WEBP.</small>
+                                <div id="imagePreview" class="image-preview"></div>
+                            </div>
+
+                            <div class="field full-width">
+                                <label for="productAvailability">Disponibilidade</label>
+                                <select id="productAvailability" required>
+                                    <option value="available">Entrega imediata</option>
+                                    <option value="preorder">Por encomenda</option>
+                                </select>
+                            </div>
+
+                            <div id="preorderFields" class="form-grid full-width hidden">
+
+                                <div class="field">
+                                    <label for="minDays">Mínimo de dias</label>
+                                    <input
+                                        type="number"
+                                        id="minDays"
+                                        min="1"
+                                        value="7"
+                                    >
+                                </div>
+
+                                <div class="field">
+                                    <label for="maxDays">Máximo de dias</label>
+                                    <input
+                                        type="number"
+                                        id="maxDays"
+                                        min="1"
+                                        value="11"
+                                    >
+                                </div>
+
+                            </div>
+
+                            <div class="field full-width checkbox-field">
+                                <label>
+                                    <input type="checkbox" id="productActive" checked>
+                                    Produto visível na loja
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelProductForm2" class="secondary-button">
+                                Cancelar
+                            </button>
+
+                            <button type="submit" id="saveProductButton" class="primary-button">
+                                Guardar produto
+                            </button>
+                        </div>
+
+                        <p id="productMessage" class="message"></p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- PRODUCT LIST -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Catálogo da loja</h3>
+                            <p id="productCount">A carregar produtos...</p>
+                        </div>
+
+                        <button id="refreshProducts" class="secondary-button" type="button">
+                            ↻ Atualizar
+                        </button>
+                    </div>
+
+                    <div id="adminProductsList" class="admin-products-list">
+                        <p class="empty-message">A carregar catálogo...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section id="settingsSection" class="admin-section hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Configurações</h2>
+                        <p>Configura os dados comerciais da KSTORE.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+
+                    <h3>WhatsApp da loja</h3>
+
+                    <p class="subtitle">
+                        Este número será utilizado para receber encomendas.
+                    </p>
+
+                    <form id="settingsForm">
+
+                        <div class="field">
+                            <label for="storeWhatsapp">Número de WhatsApp</label>
+                            <input
+                                type="tel"
+                                id="storeWhatsapp"
+                                value="258872072226"
+                                placeholder="258XXXXXXXXX"
+                                pattern="258[0-9]{9}"
+                                required
+                            >
+                            <small>Formato: 258 seguido dos 9 dígitos.</small>
+                        </div>
+
+                        <button type="submit" id="saveSettingsButton" class="primary-button">
+                            Guardar configurações
+                        </button>
+
+                        <p id="settingsMessage" class="message"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

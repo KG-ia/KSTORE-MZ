@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090711">
+
+    <title>KSTORE — Technology & More</title>
+    <meta name="description" content="KSTORE — Tecnologia, componentes e acessórios para o teu setup.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <header class="header">
+        <div class="container nav-container">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">K</span>
+                <span>KSTORE<span class="logo-dot">.</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#inicio">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#categorias">Categorias</a>
+                <a href="#sobre">Sobre nós</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="glass-button cart-button" id="cartButton">
+                    <span>🛒</span>
+                    <span>Carrinho</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+
+                <button class="menu-button" id="menuButton">☰</button>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <div class="hero-tag">
+                        <span class="status-dot"></span>
+                        TECHNOLOGY & MORE
+                    </div>
+
+                    <h1>
+                        O próximo nível
+                        começa <span>na KSTORE.</span>
+                    </h1>
+
+                    <p>
+                        Descobre tecnologia, componentes e acessórios
+                        para levar a tua experiência gaming mais longe.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#produtos" class="primary-button">
+                            Explorar produtos <span>→</span>
+                        </a>
+
+                        <a href="#sobre" class="glass-button">
+                            Conhecer a loja
+                        </a>
+                    </div>
+
+                    <div class="hero-features">
+                        <div>
+                            <strong>01</strong>
+                            <span>Qualidade</span>
+                        </div>
+
+                        <div>
+                            <strong>02</strong>
+                            <span>Confiança</span>
+                        </div>
+
+                        <div>
+                            <strong>03</strong>
+                            <span>Tecnologia</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-circle"></div>
+
+                    <div class="hero-product">
+                        <div class="hero-product-icon">🎮</div>
+                        <span>KSTORE GAMING</span>
+                        <h3>LEVEL UP.</h3>
+                        <p>Technology without limits.</p>
+                    </div>
+
+                    <div class="floating-card floating-card-top">
+                        <span>✦</span>
+                        PREMIUM TECH
+                    </div>
+
+                    <div class="floating-card floating-card-bottom">
+                        <span class="status-dot"></span>
+                        YOUR NEXT UPGRADE
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIAS -->
+        <section class="categories-section" id="categorias">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">EXPLORA A KSTORE</span>
+                        <h2>Escolhe a tua categoria.</h2>
+                    </div>
+                </div>
+
+                <div class="categories-grid">
+
+                    <button class="category-card" data-category="Componentes">
+                        <span class="category-icon">🖥️</span>
+                        <h3>Componentes</h3>
+                        <p>Potência para o teu setup.</p>
+                    </button>
+
+                    <button class="category-card" data-category="Acessórios">
+                        <span class="category-icon">🎧</span>
+                        <h3>Acessórios</h3>
+                        <p>Mais conforto e precisão.</p>
+                    </button>
+
+                    <button class="category-card" data-category="Gaming">
+                        <span class="category-icon">🎮</span>
+                        <h3>Gaming</h3>
+                        <p>Equipamento para jogar.</p>
+                    </button>
+
+                    <button class="category-card" data-category="Outros">
+                        <span class="category-icon">⚡</span>
+                        <h3>Outros</h3>
+                        <p>Mais tecnologia para ti.</p>
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PRODUTOS -->
+        <section class="products-section" id="produtos">
+            <div class="container">
+
+                <div class="section-heading products-heading">
+                    <div>
+                        <span class="section-label">CATÁLOGO KSTORE</span>
+                        <h2>Produtos em destaque.</h2>
+                        <p>Encontra o equipamento certo para o teu próximo upgrade.</p>
+                    </div>
+
+                    <div class="product-search">
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Pesquisar produtos..."
+                        >
+                        <button id="searchButton">⌕</button>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-button active" data-category="Todos">Todos</button>
+                    <button class="filter-button" data-category="Componentes">Componentes</button>
+                    <button class="filter-button" data-category="Acessórios">Acessórios</button>
+                    <button class="filter-button" data-category="Gaming">Gaming</button>
+                    <button class="filter-button" data-category="Outros">Outros</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+
+                    <div class="products-empty">
+                        <span>✦</span>
+                        <h3>Os produtos estão a caminho.</h3>
+                        <p>Em breve vais encontrar aqui o catálogo KSTORE.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROMOÇÃO -->
+        <section class="promo-section">
+            <div class="container">
+                <div class="promo-banner">
+
+                    <div>
+                        <span class="section-label">KSTORE EXPERIENCE</span>
+                        <h2>O teu setup merece mais.</h2>
+                        <p>Descobre produtos que fazem a diferença.</p>
+                    </div>
+
+                    <a href="#produtos" class="glass-button">
+                        Explorar catálogo →
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE -->
+        <section class="about-section" id="sobre">
+            <div class="container about-content">
+
+                <div>
+                    <span class="section-label">SOBRE A KSTORE</span>
+                    <h2>A tecnologia certa.<br><span>Ao preço certo.</span></h2>
+                </div>
+
+                <p>
+                    A KSTORE é uma loja dedicada à tecnologia,
+                    componentes e acessórios. O nosso objetivo é
+                    aproximar-te dos equipamentos que procuras,
+                    com uma experiência de compra simples e direta.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CARRINHO -->
+    <div class="overlay" id="cartOverlay"></div>
+
+    <aside class="cart-drawer" id="cartDrawer">
+
+        <div class="drawer-header">
+            <div>
+                <span class="section-label">KSTORE</span>
+                <h2>O teu carrinho</h2>
+            </div>
+
+            <button class="close-button" id="closeCart">✕</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <span>🛒</span>
+                <h3>O teu carrinho está vazio.</h3>
+                <p>Adiciona produtos para começar.</p>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cartTotal">0 MT</strong>
+            </div>
+
+            <button class="primary-button checkout-button" id="checkoutButton">
+                Continuar pelo WhatsApp →
+            </button>
+
+            <p class="cart-note">
+                A confirmação da encomenda será feita pelo WhatsApp.
+            </p>
+        </div>
+
+    </aside>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">K</span>
+                <span>KSTORE<span class="logo-dot">.</span></span>
+            </a>
+
+            <p>Technology & More</p>
+
+            <p class="copyright">
+                © 2026 KSTORE. Todos os direitos reservados.
+            </p>
+
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <!-- FUNCIONALIDADES DA LOJA -->
+    <script src="script.js"></script>
+
+</body>
+</html>
