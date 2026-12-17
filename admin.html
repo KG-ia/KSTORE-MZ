@@ -147,19 +147,22 @@
                                 <input
                                     type="text"
                                     id="productName"
-                                    placeholder="Ex.: Comando PS5"
+                                    placeholder="Ex.: Camisola, ténis, comando PS5..."
                                     required
                                 >
                             </div>
 
+                            <!-- NOVAS CATEGORIAS -->
                             <div class="field">
                                 <label for="productCategory">Categoria</label>
+
                                 <select id="productCategory" required>
                                     <option value="">Seleciona uma categoria</option>
-                                    <option value="Componentes">Componentes</option>
+                                    <option value="Moda">Moda</option>
+                                    <option value="Calçado">Calçado</option>
                                     <option value="Acessórios">Acessórios</option>
+                                    <option value="Tecnologia">Tecnologia</option>
                                     <option value="Gaming">Gaming</option>
-                                    <option value="Outros">Outros</option>
                                 </select>
                             </div>
 
@@ -326,6 +329,7 @@
     </main>
 
 
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
     <script src="admin.js"></script>
