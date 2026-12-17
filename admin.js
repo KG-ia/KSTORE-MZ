@@ -7,6 +7,14 @@
 const ADMIN_EMAIL = "kethleengimo1@gmail.com";
 const IMAGE_BUCKET = "product-images";
 
+const PRODUCT_CATEGORIES = [
+    "Moda",
+    "Calçado",
+    "Acessórios",
+    "Tecnologia",
+    "Gaming"
+];
+
 // =========================================
 // ELEMENTS
 // =========================================
@@ -298,7 +306,10 @@ function openProductForm(product = null) {
 
         productIdInput.value = product.id;
         productNameInput.value = product.name;
+
+        // Mantém a categoria antiga selecionada durante a edição.
         productCategoryInput.value = product.category;
+
         productPriceInput.value = product.price;
         productDescriptionInput.value = product.description || "";
 
@@ -448,8 +459,17 @@ productForm.addEventListener("submit", async event => {
     const minDays = Number(minDaysInput.value);
     const maxDays = Number(maxDaysInput.value);
 
-    if (!name || !category || !Number.isFinite(price) || price < 0) {
-        showMessage(productMessage, "Verifica o nome, categoria e preço.");
+    // Validar as cinco categorias oficiais.
+    if (
+        !name ||
+        !PRODUCT_CATEGORIES.includes(category) ||
+        !Number.isFinite(price) ||
+        price < 0
+    ) {
+        showMessage(
+            productMessage,
+            "Verifica o nome, categoria e preço."
+        );
         return;
     }
 
